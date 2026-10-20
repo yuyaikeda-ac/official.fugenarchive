@@ -11,6 +11,7 @@
       "firestore.indexes.json",
       "storage.rules",
       "README.md",
+      "*.pdf",
       "**/.*",
       "**/.*/**",
       "**/node_modules/**",
