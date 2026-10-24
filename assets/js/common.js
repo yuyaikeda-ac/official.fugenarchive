@@ -9,7 +9,7 @@ const SITE = {
   name: "普賢岳アーカイブ運営委員会",
   nameEn: "Fugen Archive Development Committee",
   address: "〒000-0000 ○○県○○市 ○○○ 0-0-0",
-  email: "fugen.archive.support@gmail.com",
+  email: "fugen.archive.info@gmail.com",
   // ★ 普賢岳アーカイブ（別サイト）のURL。ここを変えると全ページのリンクが変わります。
   archiveUrl: "https://fugen-archive.com/"
 };

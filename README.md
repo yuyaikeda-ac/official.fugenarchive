@@ -102,7 +102,7 @@ firebase.json                Firebase Hosting 設定
 
 ## メール送信（Google Apps Script 経由）
 
-入会申込・審査結果・お問い合わせ・管理者招待のときに、Cloud Functions（`functions/`）が Google Apps Script（`apps-script/Code.gs`）に依頼してメールを送ります。メールは **Apps Script を設置した Gmail アカウント**（fugen.archive.support@gmail.com）から送信されます（無料アカウントは 1 日約 100 通まで）。委員会への通知先とフッターのメールアドレスも同じアドレスです。
+入会申込・審査結果・お問い合わせ・管理者招待のときに、Cloud Functions（`functions/`）が Google Apps Script（`apps-script/Code.gs`）に依頼してメールを送ります。メールは **Apps Script を設置した Gmail アカウント**（fugen.archive.support@gmail.com）から送信されます（無料アカウントは 1 日約 100 通まで）。委員会への通知先も同じアドレスです（委員会の代表メールアドレスは fugen.archive.info@gmail.com で、フッターと「委員会について」に表示します）。
 
 | 送るメール | 宛先 |
 |---|---|
