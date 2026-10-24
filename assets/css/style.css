@@ -358,6 +358,18 @@ input[type="checkbox"]:disabled, input[type="radio"]:disabled { opacity: .5; cur
   .page-head h1 { font-size: 22px; }
   /* 項目名＋内容の2列の表は縦に積む。見出し行（thead）がある一覧表は表のまま表示 */
   .table:not(:has(thead)) th, .table:not(:has(thead)) td { display: block; width: 100%; }
+  .table:not(:has(thead)) th { padding: 6px 12px; font-size: 13px; color: var(--main); font-weight: 700; }
+  .table:not(:has(thead)) td { padding: 10px 12px 14px; border-top: 0; }
+  .table:not(:has(thead)) tr + tr th { border-top: 0; }
+  /* 委員名簿は 1 人ずつカードのように表示（役職ラベル・氏名・所属を縦に並べる） */
+  .table.member-table, .member-table tbody, .member-table tr, .member-table td { display: block; }
+  .table.member-table thead { display: none; }
+  .table.member-table tr { padding: 14px 16px; border: 1px solid var(--border); border-top: 0; }
+  .table.member-table tr:first-child { border-top: 1px solid var(--border); }
+  .table.member-table td { border: 0; padding: 0; }
+  .table.member-table td:nth-child(1) { display: inline-block; margin-bottom: 4px; padding: 1px 10px; border-radius: 999px; background: var(--main-light); color: var(--main); font-size: 12px; font-weight: 700; }
+  .table.member-table td:nth-child(2) { font-size: 17px; font-weight: 700; letter-spacing: .05em; }
+  .table.member-table td:nth-child(3) { margin-top: 2px; color: var(--text-sub); font-size: 13px; line-height: 1.6; }
   .table:has(thead) { font-size: 13px; }
   .table:has(thead) th, .table:has(thead) td { padding: 10px 8px; }
   .event-item { grid-template-columns: 80px 1fr; gap: 14px; }
