@@ -161,8 +161,9 @@ service cloud.firestore {
     match /members/{uid} {
       allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
 
-      // 入会申込（本人・審査中のみ）。準会員の新規受付は終了
-      allow create: if signedIn() && request.auth.uid == uid
+      // 入会申込は普賢岳アーカイブ（fugen-archive.com）へ移りました（2026-10-30）。ここでは新しく受け付けません。
+      // 下の条件は、前の受付の決まりとして残しています（先頭の false で止めています）。
+      allow create: if false && signedIn() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['name', 'kana', 'email', 'type', 'occupation', 'affiliation',
              'studentNo', 'message', 'newsletter', 'cardSignature', 'status', 'createdAt',
              'birthDate', 'phone', 'joinReason', 'referrer', 'pledge'])

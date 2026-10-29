@@ -110,7 +110,22 @@ export async function getNewsById(id) {
 }
 
 /** 行事一覧（日付の新しい順） */
-export const getEvents = (max = 0) => list("events", { max });
+/**
+ * 行事。会員まわりが普賢岳アーカイブ（fugen-archive.com）へ移ったので、新しい行事はあちらで作ります。
+ * あちらの公開の一覧と、このサイトに残っている前の行事を合わせて、日付の新しい順に返します。
+ * あちらに届かないときは、このサイトの分だけを返します。
+ */
+const FUGEN_EVENTS = "https://fugen-archive.com/api/membership/events/public";
+export async function getEvents(max = 0) {
+  const [local, remote] = await Promise.all([
+    list("events", { max }).catch(() => []),
+    fetch(FUGEN_EVENTS).then((r) => (r.ok ? r.json() : { events: [] })).then((d) => d.events || []).catch(() => []),
+  ]);
+  const seen = new Set(remote.map((e) => e.id));
+  const rows = [...remote, ...local.filter((e) => !seen.has(e.id))]
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  return max ? rows.slice(0, max) : rows;
+}
 
 // ---------- 書き込み ----------
 export async function addContact(data) {

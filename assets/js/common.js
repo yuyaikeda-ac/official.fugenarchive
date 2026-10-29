@@ -21,7 +21,8 @@ const NAV = [
   ["お知らせ", "news.html"],
   ["普賢岳アーカイブについて", "archive.html"],
   ["行事・イベント", "events.html"],
-  ["入会案内", "join.html"],
+  // 入会・会員ページは普賢岳アーカイブへ移りました
+  ["入会案内", "https://fugen-archive.com/membership"],
   ["お問い合わせ", "contact.html"]
 ];
 
@@ -30,8 +31,8 @@ const HEADER_HTML = `
   <div class="inner">
     <ul>
       <li><a href="sitemap.html">サイトマップ</a></li>
-      <li><a href="join.html">入会案内</a></li>
-      <li><a href="member-login.html">会員ログイン</a></li>
+      <li><a href="https://fugen-archive.com/membership">入会案内</a></li>
+      <li><a href="https://fugen-archive.com/membership/portal">会員ログイン</a></li>
       <li><a href="admin.html">管理者ログイン</a></li>
     </ul>
   </div>
@@ -46,7 +47,7 @@ const HEADER_HTML = `
       </span>
     </a>
     <div class="header-actions">
-      <a class="header-member-btn" href="member-login.html">会員ログイン</a>
+      <a class="header-member-btn" href="https://fugen-archive.com/membership/portal">会員ログイン</a>
       <a class="header-archive-btn" data-archive-link>普賢岳アーカイブを見る<span aria-hidden="true">↗</span></a>
     </div>
     <button class="menu-toggle" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -55,7 +56,7 @@ const HEADER_HTML = `
 <nav class="global-nav" aria-label="グローバルナビゲーション">
   <ul class="inner">
     ${NAV.map(([label, href]) => `<li><a href="${href}">${label}</a></li>`).join("")}
-    <li class="sp-only"><a href="member-login.html">会員ログイン</a></li>
+    <li class="sp-only"><a href="https://fugen-archive.com/membership/portal">会員ログイン</a></li>
   </ul>
 </nav>`;
 

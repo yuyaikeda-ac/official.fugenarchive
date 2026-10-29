@@ -25,7 +25,7 @@ export function eventItemHtml(ev, { detail = false } = {}) {
     rsvp = `<div class="ev-rsvp">
       <span class="ev-rsvp-badge ${closed ? "ng" : "ok"}">${closed || "会員の参加登録 受付中"}</span>
       ${cap ? `<span>定員 ${cap} 名・残り <b>${remaining}</b> 名</span>` : ""}${ev.rsvpDeadline ? `<span>締切 ${esc(ev.rsvpDeadline.replace(/-/g, "/"))}</span>` : ""}
-      ${closed ? "" : `<a class="ev-rsvp-btn" href="member.html#events"><span class="pc">会員サイトで</span>ワンクリック参加登録 →</a>`}
+      ${closed ? "" : `<a class="ev-rsvp-btn" href="${esc(ev.rsvpUrl || "https://fugen-archive.com/membership/portal/events")}"><span class="pc">会員ページで</span>ワンクリック参加登録 →</a>`}
     </div>`;
   }
   return `<li class="event-item${past ? " is-past" : ""}">
