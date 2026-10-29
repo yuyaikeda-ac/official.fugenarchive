@@ -361,7 +361,7 @@ input[type="checkbox"]:disabled, input[type="radio"]:disabled { opacity: .5; cur
   .table:not(:has(thead)) th { padding: 6px 12px; font-size: 13px; color: var(--main); font-weight: 700; }
   .table:not(:has(thead)) td { padding: 10px 12px 14px; border-top: 0; }
   .table:not(:has(thead)) tr + tr th { border-top: 0; }
-  /* 委員名簿は 1 人ずつカードのように表示（役職ラベル・氏名・所属を縦に並べる） */
+  /* 委員名簿は 1 人ずつカードのように表示（役職ラベル・氏名・所属・立場を縦に並べる） */
   .table.member-table, .member-table tbody, .member-table tr, .member-table td { display: block; }
   .table.member-table thead { display: none; }
   .table.member-table tr { padding: 14px 16px; border: 1px solid var(--border); border-top: 0; }
