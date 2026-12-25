@@ -227,20 +227,20 @@ export function fmtDate(d) {
 //    使用中の key は変更しないでください。color はラベルの色です。
 // ============================================================
 export const NEWS_CATEGORIES = [
-  { key: "topics",  label: "トピックス",     color: "#0b3a6e" },
-  { key: "kaikoku", label: "会告",           color: "#2e7d6b" },
-  { key: "event",   label: "行事・イベント", color: "#b8862b" },
-  { key: "archive", label: "アーカイブ更新", color: "#3a6ea5" },
-  { key: "recruit", label: "募集",           color: "#a0522d" },
-  { key: "report",  label: "活動報告",       color: "#5b6b7d" }
+  { key: "topics",  label: "トピックス",     color: "#1b2f5e" },
+  { key: "kaikoku", label: "会告",           color: "#0f7f74" },
+  { key: "event",   label: "行事・イベント", color: "#c8432b" },
+  { key: "archive", label: "アーカイブ更新", color: "#3d63b8" },
+  { key: "recruit", label: "募集",           color: "#a8672a" },
+  { key: "report",  label: "活動報告",       color: "#5f6675" }
 ];
 export const CATEGORY_LABEL = Object.fromEntries(NEWS_CATEGORIES.map(c => [c.key, c.label]));
 const CATEGORY_COLOR = Object.fromEntries(NEWS_CATEGORIES.map(c => [c.key, c.color]));
 
-/** 区分ラベル（色付き）の HTML */
+/** 区分ラベル（色付き）の HTML。色は CSS の --c に渡します（見た目は style.css の .cat） */
 export function categoryBadge(key) {
   const color = CATEGORY_COLOR[key];
-  return `<span class="cat"${color ? ` style="background:${color}"` : ""}>${esc(CATEGORY_LABEL[key] || key || "その他")}</span>`;
+  return `<span class="cat"${color ? ` style="--c:${color}"` : ""}>${esc(CATEGORY_LABEL[key] || key || "その他")}</span>`;
 }
 
 /** お知らせ1件分の <li> を作る（トップ・一覧ページ共通） */

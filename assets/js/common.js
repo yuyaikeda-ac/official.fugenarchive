@@ -1,8 +1,7 @@
 // ============================================================
-//  全ページ共通：ヘッダー・フッター・メニュー・スライダー・タブ
+//  全ページ共通：ヘッダー・フッター・メニュー・目次
 //  ★ メニュー項目やフッターの文言を変えるときは、このファイルの
-//    SITE / NAV / HEADER_HTML / FOOTER_HTML を編集してください。
-//    （全ページに反映されます）
+//    SITE / NAV / UTIL_LINKS / FOOT_LINKS を編集してください。（全ページに反映されます）
 // ============================================================
 
 const SITE = {
@@ -16,59 +15,59 @@ const SITE = {
 
 // グローバルナビゲーション（表示名, リンク先）
 const NAV = [
-  ["ホーム", "index.html"],
   ["委員会について", "about.html"],
   ["お知らせ", "news.html"],
-  ["普賢岳アーカイブについて", "archive.html"],
-  ["行事・イベント", "events.html"],
-  // 入会・会員ページは普賢岳アーカイブへ移りました
-  ["入会案内", "https://fugen-archive.com/membership"],
+  ["アーカイブ", "archive.html"],
+  ["行事", "events.html"],
+  ["資料提供", "materials.html"],
   ["お問い合わせ", "contact.html"]
 ];
 
-const HEADER_HTML = `
-<div class="util-bar">
-  <div class="inner">
-    <ul>
-      <li><a href="sitemap.html">サイトマップ</a></li>
-      <li><a href="https://fugen-archive.com/membership">入会案内</a></li>
-      <li><a href="https://fugen-archive.com/membership/portal">会員ログイン</a></li>
-      <li><a href="admin.html">管理者ログイン</a></li>
-    </ul>
-  </div>
-</div>
-<div class="header-main">
-  <div class="inner">
-    <a class="logo" href="index.html">
-      <img class="logo-mark" src="LOGO.png" alt="" width="64" height="64">
-      <span class="logo-text">
-        <span class="logo-ja">${SITE.name}</span>
-        <span class="logo-en">${SITE.nameEn}</span>
-      </span>
-    </a>
-    <div class="header-actions">
-      <a class="header-member-btn" href="https://fugen-archive.com/membership/portal">会員ログイン</a>
-      <a class="header-archive-btn" data-archive-link>普賢岳アーカイブを見る<span aria-hidden="true">↗</span></a>
-    </div>
-    <button class="menu-toggle" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
-  </div>
-</div>
-<nav class="global-nav" aria-label="グローバルナビゲーション">
-  <ul class="inner">
-    ${NAV.map(([label, href]) => `<li><a href="${href}">${label}</a></li>`).join("")}
-    <li class="sp-only"><a href="https://fugen-archive.com/membership/portal">会員ログイン</a></li>
-  </ul>
-</nav>`;
+// ヘッダーのいちばん上の細い帯のリンク（表示名, リンク先）
+const UTIL_LINKS = [
+  ["サイトマップ", "sitemap.html"],
+  ["プライバシーポリシー", "privacy.html"]
+];
 
-const FOOTER_HTML = `
-<div class="footer-main">
-  <div class="inner">
-    <p class="footer-name">${SITE.name}</p>
-    <p>E-mail：${SITE.email}</p>
-    <p class="copyright">Copyright &copy; ${new Date().getFullYear()} ${SITE.nameEn}. All Rights Reserved.</p>
-  </div>
-</div>
-<a href="#" class="pagetop" aria-label="ページトップへ">▲</a>`;
+// フッター右側のリンク（表示名, リンク先）
+const FOOT_LINKS = [
+  ["サイトマップ", "sitemap.html"],
+  ["プライバシーポリシー", "privacy.html"],
+  ["管理者ログイン", "admin.html"]
+];
+
+const li = ([label, href]) => '<li><a href="' + href + '">' + label + "</a></li>";
+const EXT = '<span class="sr-only">（外部サイト）</span><span aria-hidden="true"> ↗</span>';
+
+const HEADER_HTML =
+  '<a class="skip-link" href="#main">本文へ移動</a>' +
+  '<div class="util-bar"><ul class="inner">' + UTIL_LINKS.map(li).join("") + "</ul></div>" +
+  '<div class="inner hd-in">' +
+    '<a class="logo" href="index.html">' +
+      '<img class="logo-mark" src="LOGO.png" alt="" width="54" height="54">' +
+      '<span class="logo-text"><span class="logo-ja">' + SITE.name + '</span><span class="logo-en">' + SITE.nameEn + "</span></span>" +
+    "</a>" +
+    '<a class="hd-cta" data-archive-link>普賢岳アーカイブを見る' + EXT + "</a>" +
+    '<button class="menu-toggle" type="button" aria-controls="gnav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="menu-label">メニュー</span></button>' +
+  "</div>" +
+  '<nav class="gnav" id="gnav" aria-label="グローバルナビゲーション"><ul class="inner">' +
+    li(["ホーム", "index.html"]) + NAV.map(li).join("") +
+    '<li class="sp-only"><a data-archive-link>普賢岳アーカイブを見る' + EXT + "</a></li>" +
+  "</ul></nav>";
+
+const FOOTER_HTML =
+  '<div class="inner ft">' +
+    '<div class="ft-brand">' +
+      '<p class="ft-name">' + SITE.name + "</p>" +
+      '<p class="ft-en">' + SITE.nameEn + "</p>" +
+      "<p>雲仙・普賢岳に関わる記録・資料を収集・保存し、「普賢岳アーカイブ」として公開・継承します。</p>" +
+      '<p>E-mail：<a href="mailto:' + SITE.email + '">' + SITE.email + "</a></p>" +
+    "</div>" +
+    "<div><h2>サイトのご案内</h2><ul>" + li(["ホーム", "index.html"]) + NAV.map(li).join("") + "</ul></div>" +
+    '<div><h2>関連リンク</h2><ul><li><a data-archive-link>普賢岳アーカイブ' + EXT + "</a></li>" + FOOT_LINKS.map(li).join("") + "</ul></div>" +
+  "</div>" +
+  '<div class="ft-bottom"><div class="inner">&copy; ' + new Date().getFullYear() + " " + SITE.name + "</div></div>" +
+  '<a href="#" class="pagetop" aria-label="ページの先頭へ戻る">↑</a>';
 
 document.addEventListener("DOMContentLoaded", () => {
   // ---- ヘッダー・フッター挿入 ----
@@ -76,6 +75,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const footer = document.getElementById("site-footer");
   if (header) header.innerHTML = HEADER_HTML;
   if (footer) footer.innerHTML = FOOTER_HTML;
+
+  // ---- 「本文へ移動」の行き先（<main> に id がなければ付ける） ----
+  const main = document.querySelector("main");
+  if (main) { if (!main.id) main.id = "main"; main.tabIndex = -1; }
+  const skip = document.querySelector(".skip-link");
+  if (skip && main) skip.href = "#" + main.id;
 
   // ---- 普賢岳アーカイブ（別サイト）へのリンク：data-archive-link を付けた <a> に URL を設定 ----
   document.querySelectorAll("[data-archive-link]").forEach(a => {
@@ -85,63 +90,60 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ---- 現在のページのメニューを強調 ----
-  const current = location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll(".global-nav a").forEach(a => {
-    if (a.getAttribute("href") === current) a.classList.add("is-current");
+  let current = location.pathname.split("/").pop() || "index.html";
+  if (current === "ticket.html") current = "contact.html";
+  document.querySelectorAll(".gnav a").forEach(a => {
+    if (a.getAttribute("href") === current) { a.classList.add("is-current"); a.setAttribute("aria-current", "page"); }
   });
 
   // ---- スマホ用メニュー開閉 ----
   const toggle = document.querySelector(".menu-toggle");
-  if (toggle) toggle.addEventListener("click", () => {
-    const open = document.body.classList.toggle("nav-open");
+  const setNav = (open) => {
+    document.body.classList.toggle("nav-open", open);
+    if (!toggle) return;
     toggle.setAttribute("aria-expanded", open);
-  });
+    toggle.querySelector(".menu-label").textContent = open ? "閉じる" : "メニュー";
+  };
+  if (toggle) toggle.addEventListener("click", () => setNav(!document.body.classList.contains("nav-open")));
+  document.querySelectorAll(".gnav a").forEach(a => a.addEventListener("click", () => setNav(false)));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setNav(false); });
 
-  // ---- ページトップ ----
+  // ---- ページの先頭へ戻るボタン（少し読み進めたら出す） ----
   const pagetop = document.querySelector(".pagetop");
   if (pagetop) {
     pagetop.addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
-    window.addEventListener("scroll", () => pagetop.classList.toggle("is-show", window.scrollY > 400));
+    let ticking = false;
+    const onScroll = () => { ticking = false; pagetop.classList.toggle("is-show", window.scrollY > 500); };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
   }
 
-  // ---- タブ切り替え（data-tab="パネルのid"） ----
-  document.querySelectorAll(".tabs").forEach(tabs => {
-    tabs.querySelectorAll("[data-tab]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        tabs.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("is-active", b === btn));
-        const panels = document.querySelectorAll(`[data-tab-group="${tabs.dataset.group}"]`);
-        panels.forEach(p => p.classList.toggle("is-show", p.id === btn.dataset.tab));
-      });
-    });
-  });
-
-  // ---- スライダー（.slider 内の .slide を自動で切り替え） ----
-  document.querySelectorAll(".slider").forEach(initSlider);
+  // ---- 目次（<div class="content" data-toc> のページ。h2 から作ります） ----
+  document.querySelectorAll(".content[data-toc]").forEach(buildToc);
 });
 
-function initSlider(slider) {
-  const slides = [...slider.querySelectorAll(".slide")];
-  if (slides.length < 2) { slides[0]?.classList.add("is-active"); return; }
-  const dots = document.createElement("div");
-  dots.className = "slider-dots";
-  slides.forEach((_, i) => {
-    const b = document.createElement("button");
-    b.setAttribute("aria-label", `スライド${i + 1}`);
-    b.addEventListener("click", () => { show(i); restart(); });
-    dots.appendChild(b);
+/** h2 が並ぶ長いページに、左側の目次を作る（今読んでいる章に印が付きます） */
+function buildToc(content) {
+  const heads = [...content.querySelectorAll(":scope > h2")];
+  if (heads.length < 3) return;
+  const body = document.createElement("div");
+  body.className = "content-body";
+  while (content.firstChild) body.appendChild(content.firstChild);
+  const nav = document.createElement("nav");
+  nav.className = "toc";
+  nav.setAttribute("aria-label", "このページの目次");
+  const links = heads.map((h, i) => {
+    if (!h.id) h.id = "sec-" + (i + 1);
+    return '<li><a href="#' + h.id + '">' + h.textContent + "</a></li>";
   });
-  slider.appendChild(dots);
-  const prev = slider.querySelector(".slider-prev");
-  const next = slider.querySelector(".slider-next");
-  if (prev) prev.addEventListener("click", () => { show(idx - 1); restart(); });
-  if (next) next.addEventListener("click", () => { show(idx + 1); restart(); });
-
-  let idx = 0, timer;
-  function show(i) {
-    idx = (i + slides.length) % slides.length;
-    slides.forEach((s, n) => s.classList.toggle("is-active", n === idx));
-    [...dots.children].forEach((d, n) => d.classList.toggle("is-active", n === idx));
-  }
-  function restart() { clearInterval(timer); timer = setInterval(() => show(idx + 1), 6000); }
-  show(0); restart();
+  nav.innerHTML = "<p>このページの目次</p><ol>" + links.join("") + "</ol>";
+  content.append(nav, body);
+  content.classList.add("has-toc");
+  if (!("IntersectionObserver" in window)) return;
+  const as = [...nav.querySelectorAll("a")];
+  const spy = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    as.forEach(a => a.classList.toggle("is-current", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-10% 0px -75% 0px" });
+  heads.forEach(h => spy.observe(h));
 }

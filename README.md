@@ -7,7 +7,7 @@
 ## ファイル構成
 
 ```
-index.html        トップページ（スライダー・News・Discover・普賢岳アーカイブ紹介・行事）
+index.html        トップページ（冒頭の帯・三つの入口・お知らせ・行事・普賢岳アーカイブ紹介・主なページ・資料提供の呼びかけ）
 about.html        委員会について（概要・挨拶・名簿・規程・沿革）※HTMLを直接編集
 news.html         お知らせ一覧／詳細（news.html?id=xxx）
 archive.html      普賢岳アーカイブについて（紹介ページ・外部サイトへのリンク）※HTMLを直接編集
@@ -30,7 +30,8 @@ review.html       理事会の審査ページ（理事への承認依頼メー�
 sitemap.html / privacy.html
 
 assets/css/style.css         デザイン全体（先頭の :root で色を変更可能）
-assets/js/common.js          ヘッダー・フッター・メニュー（全ページ共通）
+assets/js/common.js          ヘッダー・フッター・メニュー・目次（全ページ共通）
+assets/css/materials.css     資料提供のお願い（materials.html）だけで使う部品
 assets/js/firebase-config.js Firebase の接続設定
 assets/js/db.js              Firestore の読み書き
 assets/js/render.js          行事などの表示パーツ
@@ -64,11 +65,12 @@ firebase.json                Firebase Hosting 設定
 
 | やりたいこと | 編集する場所 |
 |---|---|
-| メニュー項目・フッターの住所/メール | `assets/js/common.js` の `SITE` と `NAV` |
+| メニュー項目・フッターのメール／リンク | `assets/js/common.js` の `SITE`・`NAV`・`FOOT_LINKS` |
 | 普賢岳アーカイブ（別サイト）のURL | `assets/js/common.js` の `SITE.archiveUrl`（全ページのリンクに反映） |
 | ロゴ | `LOGO.png` を同じ名前で差し替え |
 | サイトの色 | `assets/css/style.css` 先頭の `:root` |
-| トップのスライド文言・画像 | `index.html` の `<div class="slider">` 内 |
+| トップの冒頭の帯の文言 | `index.html` の `<section class="hero">` 内 |
+| 長いページの左の目次 | `<div class="content" data-toc>` を付けると、`h2` から自動で作られます |
 | 委員名簿・規程などの文章 | `about.html` を直接編集 |
 | お知らせ・行事の追加 | `admin.html`（管理画面）から。Firebase コンソールで直接追加することもできます |
 | 管理画面の入力項目を増やす | `admin.html` の `SCHEMA` |
